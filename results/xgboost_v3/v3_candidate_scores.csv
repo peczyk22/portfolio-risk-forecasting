@@ -1,0 +1,9 @@
+phase,candidate,eligible,failed_forecasts,expected_forecasts,qlike,n_estimators,max_depth
+development,A,True,0,96,-8.617113480461544,100,2
+development,B,True,0,96,-8.583274539792436,100,3
+development,C,True,0,96,-8.595809724010156,250,2
+development,D,True,0,96,-8.531459679968584,250,3
+development,E,True,0,96,-8.59741712969227,150,2
+development,F,True,0,96,-8.52667337577733,150,3
+development,G,True,0,96,-8.556316149635865,200,2
+development,H,True,0,96,-8.536963181762504,200,3

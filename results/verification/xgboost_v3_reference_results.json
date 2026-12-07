@@ -1,0 +1,143 @@
+{
+  "status": "passed",
+  "numerical_comparisons": 2116,
+  "independent_fresh_selected_fits": 16,
+  "identical_A_B_predictions": 192,
+  "audited_fit_maturity_rows": 1088,
+  "preserved_prior_files": 409,
+  "verified_final_artifacts": 21,
+  "maximum_absolute_discrepancies": {
+    "all_targets": 8.673617379884035e-19,
+    "unchanged_benchmarks": 0.0,
+    "A_B_reproduce_v2_candidates": 0.0,
+    "candidate_qlike": 1.7763568394002505e-15,
+    "candidate_mse": 1.6543612251060553e-24,
+    "candidate_mae": 1.3552527156068805e-20,
+    "candidate_bias": 6.776263578034403e-21,
+    "equal_etf_candidate_score": 0.0,
+    "independent_selected_refits": 0.0,
+    "metric_qlike": 1.7763568394002505e-15,
+    "metric_mse": 4.235164736271502e-22,
+    "metric_mae": 2.168404344971009e-19,
+    "metric_bias": 1.0842021724855044e-19,
+    "metric_mean_predicted_daily_variance": 0.0,
+    "metric_mean_realised_daily_variance": 0.0,
+    "metric_realised_to_predicted_ratio": 0.0,
+    "cross_etf_qlike": 0.0,
+    "cross_etf_mse": 0.0,
+    "cross_etf_mae": 0.0,
+    "cross_etf_bias": 0.0,
+    "paired_loss_algebra": 2.886579864025407e-15,
+    "HAC_statsmodels": 1.1102230246251565e-15,
+    "HAC_family_intervals": 1.3322676295501878e-15,
+    "HAC_pvalues": 1.4099832412739488e-14,
+    "regime_qlike": 1.7763568394002505e-15,
+    "regime_mse": 4.235164736271502e-22,
+    "regime_mae": 2.168404344971009e-19,
+    "regime_bias": 1.0842021724855044e-19,
+    "regime_mean_predicted_daily_variance": 0.0,
+    "regime_mean_realised_daily_variance": 0.0,
+    "regime_realised_to_predicted_ratio": 0.0
+  },
+  "reference_fits": [
+    {
+      "origin": "2017-12-29",
+      "etf": "SPY",
+      "prediction": 3.286028504371643e-05,
+      "training_rows": 1740
+    },
+    {
+      "origin": "2017-12-29",
+      "etf": "TLT",
+      "prediction": 4.433952569961548e-05,
+      "training_rows": 1740
+    },
+    {
+      "origin": "2017-12-29",
+      "etf": "GLD",
+      "prediction": 5.1160639524459836e-05,
+      "training_rows": 1740
+    },
+    {
+      "origin": "2017-12-29",
+      "etf": "VNQ",
+      "prediction": 6.191223859786987e-05,
+      "training_rows": 1740
+    },
+    {
+      "origin": "2020-01-02",
+      "etf": "SPY",
+      "prediction": 5.973950028419495e-05,
+      "training_rows": 2244
+    },
+    {
+      "origin": "2020-01-02",
+      "etf": "TLT",
+      "prediction": 5.5872583389282225e-05,
+      "training_rows": 2244
+    },
+    {
+      "origin": "2020-01-02",
+      "etf": "GLD",
+      "prediction": 5.304178595542908e-05,
+      "training_rows": 2244
+    },
+    {
+      "origin": "2020-01-02",
+      "etf": "VNQ",
+      "prediction": 6.547016501426696e-05,
+      "training_rows": 2244
+    },
+    {
+      "origin": "2020-12-31",
+      "etf": "SPY",
+      "prediction": 7.80211329460144e-05,
+      "training_rows": 2496
+    },
+    {
+      "origin": "2020-12-31",
+      "etf": "TLT",
+      "prediction": 7.612688541412354e-05,
+      "training_rows": 2496
+    },
+    {
+      "origin": "2020-12-31",
+      "etf": "GLD",
+      "prediction": 9.494224786758423e-05,
+      "training_rows": 2496
+    },
+    {
+      "origin": "2020-12-31",
+      "etf": "VNQ",
+      "prediction": 0.00010386637449264527,
+      "training_rows": 2496
+    },
+    {
+      "origin": "2026-08-11",
+      "etf": "SPY",
+      "prediction": 8.842580318450928e-05,
+      "training_rows": 3903
+    },
+    {
+      "origin": "2026-08-11",
+      "etf": "TLT",
+      "prediction": 4.211956560611725e-05,
+      "training_rows": 3903
+    },
+    {
+      "origin": "2026-08-11",
+      "etf": "GLD",
+      "prediction": 0.00033583250045776366,
+      "training_rows": 3903
+    },
+    {
+      "origin": "2026-08-11",
+      "etf": "VNQ",
+      "prediction": 9.952832460403442e-05,
+      "training_rows": 3903
+    }
+  ],
+  "selection": "A",
+  "temporal_freezes_verified": true,
+  "method": "independent prefix feature/label loops, fresh XGBRegressor fits, direct scoring and statsmodels HAC"
+}

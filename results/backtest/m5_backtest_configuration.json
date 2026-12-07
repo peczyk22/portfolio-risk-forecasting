@@ -1,0 +1,809 @@
+{
+  "frozen_at_utc": "2026-10-30T18:05:07.646064+00:00",
+  "specification": {
+    "protocol": {
+      "assets": [
+        "SPY",
+        "TLT",
+        "GLD",
+        "VNQ"
+      ],
+      "strategies": [
+        "EqualWeight",
+        "InverseHistoricalVolatility",
+        "Historical252MinVariance",
+        "EWMAMinVariance",
+        "GARCHMinVariance",
+        "XGBoostMinVariance"
+      ],
+      "targets": "exact canonical M4 target bytes; no regeneration, optimisation or tuning",
+      "schedule": "all existing 104 origins, unchanged 21-session blocks; bindings below",
+      "execution": "origin close t; execute next XNYS session close t+1 AFTER old holdings earn its return; new weights earn t+2",
+      "initial_state": "wealth 1 at first origin; 100% cash, zero cash interest until first next-session-close trade",
+      "continuation": "single uninterrupted path through validation/test boundary",
+      "holdings": "ETF dollar positions compound adjusted-close returns; natural drift, no daily target reset",
+      "target_cap": "40% only immediately after trades; drift above cap allowed",
+      "cost_scenarios_bps": [
+        0,
+        5,
+        10,
+        20
+      ],
+      "primary_cost_bps": 10,
+      "fees": "c times actual ETF purchases plus sales; initial purchases included",
+      "funding": "solve z+c*sum(abs(target*z-pretrade_holdings/pretrade_wealth))=1 on [0,1]",
+      "root_solver": {
+        "method": "brentq",
+        "xtol": 5e-15,
+        "rtol": "4*machine epsilon",
+        "accounting_relative_tolerance": 2e-12
+      },
+      "terminal": "mark to market on 2026-09-10, no liquidation; exclude 14 later sessions",
+      "evaluation_periods": {
+        "validation": [
+          "2018-01-02",
+          "2020-12-31"
+        ],
+        "test": [
+          "2021-01-04",
+          "2026-09-10"
+        ]
+      },
+      "subperiod": "growth/drawdowns rebase to beginning wealth; actual holdings and wealth never reset",
+      "annualisation": 252,
+      "risk_free_return": 0.0,
+      "metrics": [
+        "total compounded return",
+        "geometric annualised growth",
+        "sample annualised volatility ddof=1",
+        "sqrt(252)*mean daily return/sample daily std, zero risk-free assumption",
+        "maximum drawdown including subperiod initial capital",
+        "daily empirical inverse-CDF loss VaR 95/99, exact fractional-tail ES 95/99",
+        "fees in original wealth units, fees/subperiod initial wealth, fees/traded ETF notional",
+        "sum ETF buy+sell/pretrade wealth; half that notional, including initial entry",
+        "rebalance count",
+        "postclose average/max HHI and maximum ETF weight",
+        "subperiod normalised ending wealth and continuous ending wealth"
+      ],
+      "benchmarks": "same four-ETF scheduled EqualWeight; not ten-ETF M1 daily benchmark; 0bp gross versus all cost scenarios",
+      "primary_pairs": [
+        [
+          "GARCHMinVariance",
+          "EqualWeight"
+        ],
+        [
+          "GARCHMinVariance",
+          "Historical252MinVariance"
+        ],
+        [
+          "XGBoostMinVariance",
+          "GARCHMinVariance"
+        ],
+        [
+          "EWMAMinVariance",
+          "Historical252MinVariance"
+        ]
+      ],
+      "uncertainty": {
+        "statistic": "annualised net-volatility A minus B, negative favors A",
+        "scenario_bps": 10,
+        "method": "paired noncircular moving-block percentile bootstrap",
+        "block_sessions": 21,
+        "resamples": 2000,
+        "seed": 42,
+        "rng_order": "one numpy default_rng, validation then test, same index vector across all six strategies",
+        "individual_interval": 0.95,
+        "bonferroni_family_size": 4,
+        "individual_family_interval": 0.9875,
+        "family": "four preset comparisons separately per period",
+        "scope": "descriptive conditional-on-path intervals; no adaptive refitting/resimulation; no p-values"
+      },
+      "risk_diagnostics": "fixed-target frictionless constant-mix second moment on original 21-session window under all M4 risk models; actual shifted holding intervals reported separately without forecast-error scores",
+      "exclusions": "no leverage, shorts, tax, financing, cash yield, observed spread model, extra slippage or terminal liquidation",
+      "interpretation": "exploratory adjusted-close total-return-proxy simulation; prior forecast test-score inspection; no causal/live investability claim"
+    },
+    "input_provenance": {
+      "raw_prices_sha256": "285973a76b7f8e5a239ec14d8488b1f474a6e5182ee9d2552a0f697da095a7b6",
+      "returns_sha256": "9cd6605afdb64197a349fa70a036869f94f215d4e4095209e8a8af1e90e80ed2",
+      "forecast_panel_sha256": "f9c39c7276b6eaa348fb93c4c933f257fa15ebd4269a3db9f7755c477d333a91",
+      "quality": {
+        "calendar": "XNYS",
+        "calendar_version": "4.13.2",
+        "expected_sessions": 4211,
+        "missing_sessions": [],
+        "unexpected_sessions": [],
+        "rows": 4211,
+        "first_date": "2010-01-04",
+        "last_date": "2026-09-30",
+        "missing_counts": {
+          "SPY": 0,
+          "IWM": 0,
+          "EFA": 0,
+          "EEM": 0,
+          "IEF": 0,
+          "TLT": 0,
+          "LQD": 0,
+          "HYG": 0,
+          "GLD": 0,
+          "VNQ": 0
+        },
+        "suspicious_returns": [],
+        "gaps_over_7_calendar_days": []
+      },
+      "canonical_bundles": {
+        "milestone1": "reports/runs/milestone1/e34a4dfe1fae47b4a4b1d46a94cb28b1",
+        "milestone2": "reports/runs/milestone2/57c9d47797b643ba8d6ff11c2a55ae0e",
+        "milestone3_v2": "reports/runs/milestone3_v2/05dd1825558440f187f0d35c6fa76138"
+      },
+      "completion_sha256": {
+        "milestone1": "399acffe2c6cce4d713e7a0eda49014a3e1e634130d1b3de004ea983bb86bf3d",
+        "milestone2": "49c819029e366c4507804f6ce230ae86cbba7d7bff3779df29589ef676a68916",
+        "milestone3_v2": "b5aa9a63d60e6799af2f4f39440774d71541a4f9b3f64c901e01a5ad1011e532"
+      },
+      "milestone4_bundle": "reports/runs/milestone4/417a5adf4b0841a190cfa036a42c4a30",
+      "milestone4_completion_sha256": "e0ec1200a92b8db851d035009751dfb86f8d594a8d942b4ec3e63aa95a9dda2c",
+      "milestone4_configuration_sha256": "35eb4a56df95b5f0eb0555e5c8cbe068bfbe0203d6c272bb703700259e645d20",
+      "target_weights_sha256": "5db6f3a4ec4d028fce06c95d578849a5f33bba235b5083cbde455246383dc11a",
+      "predicted_risk_sha256": "a6c63ef5c56d88badc5ab76c43a81eea874b6e96a845aea4841fc87d2741a7c1",
+      "schedule": [
+        {
+          "period": "validation",
+          "forecast_date": "2017-12-29",
+          "target_start_date": "2018-01-02",
+          "horizon_end_date": "2018-01-31"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2018-01-31",
+          "target_start_date": "2018-02-01",
+          "horizon_end_date": "2018-03-02"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2018-03-02",
+          "target_start_date": "2018-03-05",
+          "horizon_end_date": "2018-04-03"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2018-04-03",
+          "target_start_date": "2018-04-04",
+          "horizon_end_date": "2018-05-02"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2018-05-02",
+          "target_start_date": "2018-05-03",
+          "horizon_end_date": "2018-06-01"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2018-06-01",
+          "target_start_date": "2018-06-04",
+          "horizon_end_date": "2018-07-02"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2018-07-02",
+          "target_start_date": "2018-07-03",
+          "horizon_end_date": "2018-08-01"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2018-08-01",
+          "target_start_date": "2018-08-02",
+          "horizon_end_date": "2018-08-30"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2018-08-30",
+          "target_start_date": "2018-08-31",
+          "horizon_end_date": "2018-10-01"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2018-10-01",
+          "target_start_date": "2018-10-02",
+          "horizon_end_date": "2018-10-30"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2018-10-30",
+          "target_start_date": "2018-10-31",
+          "horizon_end_date": "2018-11-29"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2018-11-29",
+          "target_start_date": "2018-11-30",
+          "horizon_end_date": "2019-01-02"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2019-01-02",
+          "target_start_date": "2019-01-03",
+          "horizon_end_date": "2019-02-01"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2019-02-01",
+          "target_start_date": "2019-02-04",
+          "horizon_end_date": "2019-03-05"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2019-03-05",
+          "target_start_date": "2019-03-06",
+          "horizon_end_date": "2019-04-03"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2019-04-03",
+          "target_start_date": "2019-04-04",
+          "horizon_end_date": "2019-05-03"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2019-05-03",
+          "target_start_date": "2019-05-06",
+          "horizon_end_date": "2019-06-04"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2019-06-04",
+          "target_start_date": "2019-06-05",
+          "horizon_end_date": "2019-07-03"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2019-07-03",
+          "target_start_date": "2019-07-05",
+          "horizon_end_date": "2019-08-02"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2019-08-02",
+          "target_start_date": "2019-08-05",
+          "horizon_end_date": "2019-09-03"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2019-09-03",
+          "target_start_date": "2019-09-04",
+          "horizon_end_date": "2019-10-02"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2019-10-02",
+          "target_start_date": "2019-10-03",
+          "horizon_end_date": "2019-10-31"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2019-10-31",
+          "target_start_date": "2019-11-01",
+          "horizon_end_date": "2019-12-02"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2019-12-02",
+          "target_start_date": "2019-12-03",
+          "horizon_end_date": "2020-01-02"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2020-01-02",
+          "target_start_date": "2020-01-03",
+          "horizon_end_date": "2020-02-03"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2020-02-03",
+          "target_start_date": "2020-02-04",
+          "horizon_end_date": "2020-03-04"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2020-03-04",
+          "target_start_date": "2020-03-05",
+          "horizon_end_date": "2020-04-02"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2020-04-02",
+          "target_start_date": "2020-04-03",
+          "horizon_end_date": "2020-05-04"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2020-05-04",
+          "target_start_date": "2020-05-05",
+          "horizon_end_date": "2020-06-03"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2020-06-03",
+          "target_start_date": "2020-06-04",
+          "horizon_end_date": "2020-07-02"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2020-07-02",
+          "target_start_date": "2020-07-06",
+          "horizon_end_date": "2020-08-03"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2020-08-03",
+          "target_start_date": "2020-08-04",
+          "horizon_end_date": "2020-09-01"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2020-09-01",
+          "target_start_date": "2020-09-02",
+          "horizon_end_date": "2020-10-01"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2020-10-01",
+          "target_start_date": "2020-10-02",
+          "horizon_end_date": "2020-10-30"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2020-10-30",
+          "target_start_date": "2020-11-02",
+          "horizon_end_date": "2020-12-01"
+        },
+        {
+          "period": "validation",
+          "forecast_date": "2020-12-01",
+          "target_start_date": "2020-12-02",
+          "horizon_end_date": "2020-12-31"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2020-12-31",
+          "target_start_date": "2021-01-04",
+          "horizon_end_date": "2021-02-02"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2021-02-02",
+          "target_start_date": "2021-02-03",
+          "horizon_end_date": "2021-03-04"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2021-03-04",
+          "target_start_date": "2021-03-05",
+          "horizon_end_date": "2021-04-05"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2021-04-05",
+          "target_start_date": "2021-04-06",
+          "horizon_end_date": "2021-05-04"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2021-05-04",
+          "target_start_date": "2021-05-05",
+          "horizon_end_date": "2021-06-03"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2021-06-03",
+          "target_start_date": "2021-06-04",
+          "horizon_end_date": "2021-07-02"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2021-07-02",
+          "target_start_date": "2021-07-06",
+          "horizon_end_date": "2021-08-03"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2021-08-03",
+          "target_start_date": "2021-08-04",
+          "horizon_end_date": "2021-09-01"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2021-09-01",
+          "target_start_date": "2021-09-02",
+          "horizon_end_date": "2021-10-01"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2021-10-01",
+          "target_start_date": "2021-10-04",
+          "horizon_end_date": "2021-11-01"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2021-11-01",
+          "target_start_date": "2021-11-02",
+          "horizon_end_date": "2021-12-01"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2021-12-01",
+          "target_start_date": "2021-12-02",
+          "horizon_end_date": "2021-12-31"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2021-12-31",
+          "target_start_date": "2022-01-03",
+          "horizon_end_date": "2022-02-01"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2022-02-01",
+          "target_start_date": "2022-02-02",
+          "horizon_end_date": "2022-03-03"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2022-03-03",
+          "target_start_date": "2022-03-04",
+          "horizon_end_date": "2022-04-01"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2022-04-01",
+          "target_start_date": "2022-04-04",
+          "horizon_end_date": "2022-05-03"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2022-05-03",
+          "target_start_date": "2022-05-04",
+          "horizon_end_date": "2022-06-02"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2022-06-02",
+          "target_start_date": "2022-06-03",
+          "horizon_end_date": "2022-07-05"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2022-07-05",
+          "target_start_date": "2022-07-06",
+          "horizon_end_date": "2022-08-03"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2022-08-03",
+          "target_start_date": "2022-08-04",
+          "horizon_end_date": "2022-09-01"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2022-09-01",
+          "target_start_date": "2022-09-02",
+          "horizon_end_date": "2022-10-03"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2022-10-03",
+          "target_start_date": "2022-10-04",
+          "horizon_end_date": "2022-11-01"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2022-11-01",
+          "target_start_date": "2022-11-02",
+          "horizon_end_date": "2022-12-01"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2022-12-01",
+          "target_start_date": "2022-12-02",
+          "horizon_end_date": "2023-01-03"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2023-01-03",
+          "target_start_date": "2023-01-04",
+          "horizon_end_date": "2023-02-02"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2023-02-02",
+          "target_start_date": "2023-02-03",
+          "horizon_end_date": "2023-03-06"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2023-03-06",
+          "target_start_date": "2023-03-07",
+          "horizon_end_date": "2023-04-04"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2023-04-04",
+          "target_start_date": "2023-04-05",
+          "horizon_end_date": "2023-05-04"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2023-05-04",
+          "target_start_date": "2023-05-05",
+          "horizon_end_date": "2023-06-05"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2023-06-05",
+          "target_start_date": "2023-06-06",
+          "horizon_end_date": "2023-07-06"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2023-07-06",
+          "target_start_date": "2023-07-07",
+          "horizon_end_date": "2023-08-04"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2023-08-04",
+          "target_start_date": "2023-08-07",
+          "horizon_end_date": "2023-09-05"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2023-09-05",
+          "target_start_date": "2023-09-06",
+          "horizon_end_date": "2023-10-04"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2023-10-04",
+          "target_start_date": "2023-10-05",
+          "horizon_end_date": "2023-11-02"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2023-11-02",
+          "target_start_date": "2023-11-03",
+          "horizon_end_date": "2023-12-04"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2023-12-04",
+          "target_start_date": "2023-12-05",
+          "horizon_end_date": "2024-01-04"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2024-01-04",
+          "target_start_date": "2024-01-05",
+          "horizon_end_date": "2024-02-05"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2024-02-05",
+          "target_start_date": "2024-02-06",
+          "horizon_end_date": "2024-03-06"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2024-03-06",
+          "target_start_date": "2024-03-07",
+          "horizon_end_date": "2024-04-05"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2024-04-05",
+          "target_start_date": "2024-04-08",
+          "horizon_end_date": "2024-05-06"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2024-05-06",
+          "target_start_date": "2024-05-07",
+          "horizon_end_date": "2024-06-05"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2024-06-05",
+          "target_start_date": "2024-06-06",
+          "horizon_end_date": "2024-07-08"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2024-07-08",
+          "target_start_date": "2024-07-09",
+          "horizon_end_date": "2024-08-06"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2024-08-06",
+          "target_start_date": "2024-08-07",
+          "horizon_end_date": "2024-09-05"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2024-09-05",
+          "target_start_date": "2024-09-06",
+          "horizon_end_date": "2024-10-04"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2024-10-04",
+          "target_start_date": "2024-10-07",
+          "horizon_end_date": "2024-11-04"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2024-11-04",
+          "target_start_date": "2024-11-05",
+          "horizon_end_date": "2024-12-04"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2024-12-04",
+          "target_start_date": "2024-12-05",
+          "horizon_end_date": "2025-01-06"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2025-01-06",
+          "target_start_date": "2025-01-07",
+          "horizon_end_date": "2025-02-06"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2025-02-06",
+          "target_start_date": "2025-02-07",
+          "horizon_end_date": "2025-03-10"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2025-03-10",
+          "target_start_date": "2025-03-11",
+          "horizon_end_date": "2025-04-08"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2025-04-08",
+          "target_start_date": "2025-04-09",
+          "horizon_end_date": "2025-05-08"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2025-05-08",
+          "target_start_date": "2025-05-09",
+          "horizon_end_date": "2025-06-09"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2025-06-09",
+          "target_start_date": "2025-06-10",
+          "horizon_end_date": "2025-07-10"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2025-07-10",
+          "target_start_date": "2025-07-11",
+          "horizon_end_date": "2025-08-08"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2025-08-08",
+          "target_start_date": "2025-08-11",
+          "horizon_end_date": "2025-09-09"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2025-09-09",
+          "target_start_date": "2025-09-10",
+          "horizon_end_date": "2025-10-08"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2025-10-08",
+          "target_start_date": "2025-10-09",
+          "horizon_end_date": "2025-11-06"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2025-11-06",
+          "target_start_date": "2025-11-07",
+          "horizon_end_date": "2025-12-08"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2025-12-08",
+          "target_start_date": "2025-12-09",
+          "horizon_end_date": "2026-01-08"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2026-01-08",
+          "target_start_date": "2026-01-09",
+          "horizon_end_date": "2026-02-09"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2026-02-09",
+          "target_start_date": "2026-02-10",
+          "horizon_end_date": "2026-03-11"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2026-03-11",
+          "target_start_date": "2026-03-12",
+          "horizon_end_date": "2026-04-10"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2026-04-10",
+          "target_start_date": "2026-04-13",
+          "horizon_end_date": "2026-05-11"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2026-05-11",
+          "target_start_date": "2026-05-12",
+          "horizon_end_date": "2026-06-10"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2026-06-10",
+          "target_start_date": "2026-06-11",
+          "horizon_end_date": "2026-07-13"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2026-07-13",
+          "target_start_date": "2026-07-14",
+          "horizon_end_date": "2026-08-11"
+        },
+        {
+          "period": "test",
+          "forecast_date": "2026-08-11",
+          "target_start_date": "2026-08-12",
+          "horizon_end_date": "2026-09-10"
+        }
+      ]
+    }
+  },
+  "source_identity": {
+    "sha256": "578b26d76484ead8cc4aa73ccb024f49208caeaf555d306ee42be930200718f3",
+    "files": {
+      "pyproject.toml": "d4b45665fe85c063dce6aff6b31321dc30c6b6c415d7eb39d5cea0538d05229f",
+      "requirements-lock.txt": "2e5084e6c1d558a9b06a52b12dad1b580adf205ca416329087ad53555029642b",
+      "requirements.txt": "96a4b18dba5494d851ee8a221a7d5544f7293ea42a051fa9b66bf8e19722a858",
+      "src/portfolio_risk/__init__.py": "6e3e8e2d3a16339aab210e2a362035fdeb543b098a0d66882136641a9963f342",
+      "src/portfolio_risk/__main__.py": "f7a0f46a9d66c349f8aa5668005ddd5e99f7d8c81e841138301ceb823d201809",
+      "src/portfolio_risk/backtest_engine.py": "ce5801bcaf24b8440894e098b5e29100189b37caad3aa30b02b176d649999f31",
+      "src/portfolio_risk/backtest_evaluation.py": "40ca760d440ee6b2e558dc8405b2d0323a2993cea0ed98211a84a8a04c6e73b2",
+      "src/portfolio_risk/backtest_inputs.py": "60ab2ebda6707e865b5cae964713c781c61a1e5afbba71d86e641469d6839c07",
+      "src/portfolio_risk/backtest_plots.py": "48b28b502df6a2622c81cdee913590d58a223f1aec909e0627cd21ebb77d608e",
+      "src/portfolio_risk/backtesting.py": "d73a316585efd62bef92f8925f1fc4f9f03e36e913a233fe6b87fd6b866f2568",
+      "src/portfolio_risk/data.py": "90c495fbe30d113b654f178870f060b1e0f5aef2f61d7d47dada858a4bee4970",
+      "src/portfolio_risk/forecast_evaluation.py": "c71aba434f2c8672ee98d032c114b4b433a2975d64b190f3c69d80abdbfc5676",
+      "src/portfolio_risk/forecast_models.py": "9ee64f35bd39b32e4699a5549587349bd8d1b0fd353f5e78dd6c5fd9317eb7da",
+      "src/portfolio_risk/forecast_plots.py": "83d9cee695ebf1b2dba7f7422656286d0567c3496a9799b6ec3537984dd9147b",
+      "src/portfolio_risk/forecasting.py": "4170400971c6457c30c22931c79fab2bc6020a411ce4fa67f8f7a37f7ac3a4c6",
+      "src/portfolio_risk/ml_features.py": "4e7ce738fdf596232e5d4952562de3a16bd3636a2c0ddd480135d0e698036723",
+      "src/portfolio_risk/ml_forecasting.py": "f3187b57774b24b70d09d8983ef625416f2a15ce94e619d0f5ef50d35efe0d9f",
+      "src/portfolio_risk/ml_plots.py": "592c6c7a89b45b2bd4e993d8d6702982b9f02891fcdd8437df0b4d0342c5ac7a",
+      "src/portfolio_risk/ml_statistics.py": "107db7f594eb56397dc50e3b25200e0f6723dd7ed995a934e001270dffe47b41",
+      "src/portfolio_risk/numerics.py": "e1e8099b3287d0302c1ac3402b59d3af4a8f04f7626b3abc9bb1dbcc6500f8d9",
+      "src/portfolio_risk/panel_validation.py": "6f6dad204fc4e1382d1bcc409836f5bf17147b7cb05f0f58d4e45b8b7aacc371",
+      "src/portfolio_risk/plots.py": "588f318b8ef9263e01d553ce10bad509f3f6aa00e709a2979bc6da94283758c9",
+      "src/portfolio_risk/portfolio_allocation.py": "d061d4a76d817480a81967085e142e96a583d2c1fa517e227656d34f6e2e8c58",
+      "src/portfolio_risk/portfolio_inputs.py": "6dbf81eb5a4f67b9ce87c2ca3cea7f5658c529b6b4942e12dcbf3faf14638325",
+      "src/portfolio_risk/portfolio_math.py": "af7bc0cc2b6c96de062bba4ec51c2ca6a16eb33333df59277196a5a6dda467b0",
+      "src/portfolio_risk/portfolio_plots.py": "98fce15b0593a5cc7f7439193c677ab52db4762169e9b5a93dec22bcbec8cc85",
+      "src/portfolio_risk/publication.py": "f9e7df2e5288e9fa7d0f771568f50d8fd68cfd3424d28fa88eb262520ede9d07",
+      "src/portfolio_risk/risk.py": "d6367c2e5ea75426d2aae64a5a7e7c784761087a19c0143db1d7f561ccf083a3"
+    }
+  }
+}

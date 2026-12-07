@@ -1,0 +1,44 @@
+# Python environments, bytecode, caches and build products
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+*.egg-info/
+/build/
+/dist/
+.coverage
+htmlcov/
+
+# Local editor files, assistant notes and secrets
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.tmp
+*.bak
+*~
+*.log
+.env
+.env.*
+.aws/
+.codex/
+.agents/
+.claude/
+*.pem
+*.key
+
+# Local input, archive and generated research artifacts
+/data/raw/
+/data/processed/
+/reports/
+/reproduction/
+/research_archive/
+/audit/*.json
+/audit/replay_root.txt
+/research_extensions/milestone6/experiment/
+/research_extensions/milestone6/completed_experiment/
+/research_extensions/xgboost_v3/experiment/

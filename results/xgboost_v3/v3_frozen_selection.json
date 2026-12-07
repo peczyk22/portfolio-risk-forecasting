@@ -1,0 +1,1335 @@
+{
+  "frozen_at_utc": "2026-10-31T11:40:16.994295+00:00",
+  "specification": {
+    "protocol_sha256": "87b3dce0aa10c718cea98081969d74f0aec08575bf1d921a5b493ddb63e06ba7",
+    "inputs": {
+      "raw_prices_sha256": "285973a76b7f8e5a239ec14d8488b1f474a6e5182ee9d2552a0f697da095a7b6",
+      "returns_sha256": "9cd6605afdb64197a349fa70a036869f94f215d4e4095209e8a8af1e90e80ed2",
+      "baseline_panel_sha256": "f9c39c7276b6eaa348fb93c4c933f257fa15ebd4269a3db9f7755c477d333a91",
+      "v2_configuration_sha256": "c60b6fe790f14258df7cb2a2391808915e56a2a09aefba32965b3c56432eeb74",
+      "canonical_bundles": {
+        "milestone1": "reports/runs/milestone1/e34a4dfe1fae47b4a4b1d46a94cb28b1",
+        "milestone2": "reports/runs/milestone2/57c9d47797b643ba8d6ff11c2a55ae0e",
+        "milestone3_v2": "reports/runs/milestone3_v2/05dd1825558440f187f0d35c6fa76138",
+        "milestone4": "reports/runs/milestone4/417a5adf4b0841a190cfa036a42c4a30",
+        "milestone5": "reports/runs/milestone5/4553b8cb57dc46aeb06a73854c75cbfd"
+      },
+      "completion_sha256": {
+        "milestone1": "399acffe2c6cce4d713e7a0eda49014a3e1e634130d1b3de004ea983bb86bf3d",
+        "milestone2": "49c819029e366c4507804f6ce230ae86cbba7d7bff3779df29589ef676a68916",
+        "milestone3_v2": "b5aa9a63d60e6799af2f4f39440774d71541a4f9b3f64c901e01a5ad1011e532",
+        "milestone4": "e0ec1200a92b8db851d035009751dfb86f8d594a8d942b4ec3e63aa95a9dda2c",
+        "milestone5": "363d7442d56a1309374a783fca53393d924233a6bc52b964de745aae37534f22"
+      },
+      "archive_manifest_sha256": "7717d046563bb3b86739447a938e7eb6f3905258439d7b7b567a492b9a300a1a",
+      "quality": {
+        "calendar": "XNYS",
+        "calendar_version": "4.13.2",
+        "expected_sessions": 4211,
+        "missing_sessions": [],
+        "unexpected_sessions": [],
+        "rows": 4211,
+        "first_date": "2010-01-04",
+        "last_date": "2026-09-30",
+        "missing_counts": {
+          "SPY": 0,
+          "IWM": 0,
+          "EFA": 0,
+          "EEM": 0,
+          "IEF": 0,
+          "TLT": 0,
+          "LQD": 0,
+          "HYG": 0,
+          "GLD": 0,
+          "VNQ": 0
+        },
+        "suspicious_returns": [],
+        "gaps_over_7_calendar_days": []
+      }
+    },
+    "code": {
+      "legacy_source": {
+        "sha256": "578b26d76484ead8cc4aa73ccb024f49208caeaf555d306ee42be930200718f3",
+        "files": {
+          "pyproject.toml": "d4b45665fe85c063dce6aff6b31321dc30c6b6c415d7eb39d5cea0538d05229f",
+          "requirements-lock.txt": "2e5084e6c1d558a9b06a52b12dad1b580adf205ca416329087ad53555029642b",
+          "requirements.txt": "96a4b18dba5494d851ee8a221a7d5544f7293ea42a051fa9b66bf8e19722a858",
+          "src/portfolio_risk/__init__.py": "6e3e8e2d3a16339aab210e2a362035fdeb543b098a0d66882136641a9963f342",
+          "src/portfolio_risk/__main__.py": "f7a0f46a9d66c349f8aa5668005ddd5e99f7d8c81e841138301ceb823d201809",
+          "src/portfolio_risk/backtest_engine.py": "ce5801bcaf24b8440894e098b5e29100189b37caad3aa30b02b176d649999f31",
+          "src/portfolio_risk/backtest_evaluation.py": "40ca760d440ee6b2e558dc8405b2d0323a2993cea0ed98211a84a8a04c6e73b2",
+          "src/portfolio_risk/backtest_inputs.py": "60ab2ebda6707e865b5cae964713c781c61a1e5afbba71d86e641469d6839c07",
+          "src/portfolio_risk/backtest_plots.py": "48b28b502df6a2622c81cdee913590d58a223f1aec909e0627cd21ebb77d608e",
+          "src/portfolio_risk/backtesting.py": "d73a316585efd62bef92f8925f1fc4f9f03e36e913a233fe6b87fd6b866f2568",
+          "src/portfolio_risk/data.py": "90c495fbe30d113b654f178870f060b1e0f5aef2f61d7d47dada858a4bee4970",
+          "src/portfolio_risk/forecast_evaluation.py": "c71aba434f2c8672ee98d032c114b4b433a2975d64b190f3c69d80abdbfc5676",
+          "src/portfolio_risk/forecast_models.py": "9ee64f35bd39b32e4699a5549587349bd8d1b0fd353f5e78dd6c5fd9317eb7da",
+          "src/portfolio_risk/forecast_plots.py": "83d9cee695ebf1b2dba7f7422656286d0567c3496a9799b6ec3537984dd9147b",
+          "src/portfolio_risk/forecasting.py": "4170400971c6457c30c22931c79fab2bc6020a411ce4fa67f8f7a37f7ac3a4c6",
+          "src/portfolio_risk/ml_features.py": "4e7ce738fdf596232e5d4952562de3a16bd3636a2c0ddd480135d0e698036723",
+          "src/portfolio_risk/ml_forecasting.py": "f3187b57774b24b70d09d8983ef625416f2a15ce94e619d0f5ef50d35efe0d9f",
+          "src/portfolio_risk/ml_plots.py": "592c6c7a89b45b2bd4e993d8d6702982b9f02891fcdd8437df0b4d0342c5ac7a",
+          "src/portfolio_risk/ml_statistics.py": "107db7f594eb56397dc50e3b25200e0f6723dd7ed995a934e001270dffe47b41",
+          "src/portfolio_risk/numerics.py": "e1e8099b3287d0302c1ac3402b59d3af4a8f04f7626b3abc9bb1dbcc6500f8d9",
+          "src/portfolio_risk/panel_validation.py": "6f6dad204fc4e1382d1bcc409836f5bf17147b7cb05f0f58d4e45b8b7aacc371",
+          "src/portfolio_risk/plots.py": "588f318b8ef9263e01d553ce10bad509f3f6aa00e709a2979bc6da94283758c9",
+          "src/portfolio_risk/portfolio_allocation.py": "d061d4a76d817480a81967085e142e96a583d2c1fa517e227656d34f6e2e8c58",
+          "src/portfolio_risk/portfolio_inputs.py": "6dbf81eb5a4f67b9ce87c2ca3cea7f5658c529b6b4942e12dcbf3faf14638325",
+          "src/portfolio_risk/portfolio_math.py": "af7bc0cc2b6c96de062bba4ec51c2ca6a16eb33333df59277196a5a6dda467b0",
+          "src/portfolio_risk/portfolio_plots.py": "98fce15b0593a5cc7f7439193c677ab52db4762169e9b5a93dec22bcbec8cc85",
+          "src/portfolio_risk/publication.py": "f9e7df2e5288e9fa7d0f771568f50d8fd68cfd3424d28fa88eb262520ede9d07",
+          "src/portfolio_risk/risk.py": "d6367c2e5ea75426d2aae64a5a7e7c784761087a19c0143db1d7f561ccf083a3"
+        }
+      },
+      "extension_files": {
+        "__init__.py": "12924a210883a415e6fa01dbc04c98939d10e5cea8f8d4e8b15220deb3eb2bc5",
+        "__main__.py": "0073eebd752c5604c78bd3f83f3c418550d95bb5cb2c4faac2188068863c32ff",
+        "evaluation.py": "41bc46cd4e19f8de7b61c555ac03e5f9a180e430816ee1975887391698d73d42",
+        "experiment.py": "2eaf02650c280882dee4ab49dc810380c991ed90a57fde3f13be2f683334457c",
+        "inputs.py": "2e5dab03d51a4322269d215ee6d9e7323cf391e67f875f552fe51b73102589ac",
+        "model.py": "82f872f0a759018ca9315cac16764397fabccf6cdc025c1a75d093bb785fa709",
+        "plots.py": "5a09a0d4a510511e8862c9d08959293d8c74aa0c5249a3ef93835521dacefa35",
+        "specification.py": "d378dd2036b973390eecba0b67ecc50b1a479c4f328bd3d8f706b2b1018dd31e"
+      },
+      "extension_sha256": "dafa64244875cdac820412b1385fec99a6f0e92d8403a657ee3fd0c11b8eea08",
+      "versions": {
+        "xgboost": "3.4.1",
+        "numpy": "2.5.4",
+        "pandas": "2.3.3",
+        "scipy": "1.18.1",
+        "scikit-learn": "1.9.1",
+        "exchange_calendars": "4.13.2"
+      }
+    },
+    "selected_candidate": "A",
+    "selected_parameters": {
+      "objective": "reg:squarederror",
+      "reg_lambda": 10.0,
+      "reg_alpha": 0.1,
+      "tree_method": "hist",
+      "device": "cpu",
+      "random_state": 42,
+      "n_jobs": 1,
+      "max_bin": 256,
+      "verbosity": 0,
+      "importance_type": "gain",
+      "max_depth": 2,
+      "n_estimators": 100,
+      "learning_rate": 0.05,
+      "min_child_weight": 20,
+      "subsample": 1.0,
+      "colsample_bytree": 1.0
+    },
+    "candidate_scores": [
+      {
+        "phase": "development",
+        "candidate": "A",
+        "eligible": true,
+        "failed_forecasts": 0,
+        "expected_forecasts": 96,
+        "qlike": -8.617113480461544,
+        "n_estimators": 100,
+        "max_depth": 2
+      },
+      {
+        "phase": "development",
+        "candidate": "B",
+        "eligible": true,
+        "failed_forecasts": 0,
+        "expected_forecasts": 96,
+        "qlike": -8.583274539792436,
+        "n_estimators": 100,
+        "max_depth": 3
+      },
+      {
+        "phase": "development",
+        "candidate": "C",
+        "eligible": true,
+        "failed_forecasts": 0,
+        "expected_forecasts": 96,
+        "qlike": -8.595809724010156,
+        "n_estimators": 250,
+        "max_depth": 2
+      },
+      {
+        "phase": "development",
+        "candidate": "D",
+        "eligible": true,
+        "failed_forecasts": 0,
+        "expected_forecasts": 96,
+        "qlike": -8.531459679968584,
+        "n_estimators": 250,
+        "max_depth": 3
+      },
+      {
+        "phase": "development",
+        "candidate": "E",
+        "eligible": true,
+        "failed_forecasts": 0,
+        "expected_forecasts": 96,
+        "qlike": -8.59741712969227,
+        "n_estimators": 150,
+        "max_depth": 2
+      },
+      {
+        "phase": "development",
+        "candidate": "F",
+        "eligible": true,
+        "failed_forecasts": 0,
+        "expected_forecasts": 96,
+        "qlike": -8.52667337577733,
+        "n_estimators": 150,
+        "max_depth": 3
+      },
+      {
+        "phase": "development",
+        "candidate": "G",
+        "eligible": true,
+        "failed_forecasts": 0,
+        "expected_forecasts": 96,
+        "qlike": -8.556316149635865,
+        "n_estimators": 200,
+        "max_depth": 2
+      },
+      {
+        "phase": "development",
+        "candidate": "H",
+        "eligible": true,
+        "failed_forecasts": 0,
+        "expected_forecasts": 96,
+        "qlike": -8.536963181762504,
+        "n_estimators": 200,
+        "max_depth": 3
+      }
+    ],
+    "candidate_scores_by_etf": [
+      {
+        "phase": "development",
+        "candidate": "A",
+        "etf": "SPY",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.102607886481872,
+        "mse": 8.85600510183735e-09,
+        "mae": 7.208564339700154e-05,
+        "bias": 2.3490120841760224e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "A",
+        "etf": "TLT",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -9.045266383558188,
+        "mse": 3.9020567914353536e-10,
+        "mae": 1.586502554352637e-05,
+        "bias": 3.373774782401842e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "A",
+        "etf": "GLD",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.910168321114119,
+        "mse": 2.8958193669196335e-09,
+        "mae": 3.417567133161764e-05,
+        "bias": 2.6523097025830245e-05
+      },
+      {
+        "phase": "development",
+        "candidate": "A",
+        "etf": "VNQ",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.410411330691998,
+        "mse": 4.1777902795626025e-09,
+        "mae": 4.581487774846346e-05,
+        "bias": 2.573624212294964e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "B",
+        "etf": "SPY",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -7.960995460504708,
+        "mse": 9.467919978799801e-09,
+        "mae": 7.514139787702559e-05,
+        "bias": 2.535701220104978e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "B",
+        "etf": "TLT",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -9.043759340224808,
+        "mse": 4.095956794151088e-10,
+        "mae": 1.5152792038946146e-05,
+        "bias": 4.484844600739599e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "B",
+        "etf": "GLD",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.909435216706397,
+        "mse": 3.3272584710806316e-09,
+        "mae": 3.9334323118846946e-05,
+        "bias": 3.089945916581025e-05
+      },
+      {
+        "phase": "development",
+        "candidate": "B",
+        "etf": "VNQ",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.418908141733832,
+        "mse": 4.0332965652741736e-09,
+        "mae": 4.701916625099768e-05,
+        "bias": 5.456871746728965e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "C",
+        "etf": "SPY",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.027139767895923,
+        "mse": 8.879952913382885e-09,
+        "mae": 7.316999524705421e-05,
+        "bias": 1.8443240969080522e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "C",
+        "etf": "TLT",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -9.048544480250722,
+        "mse": 3.811523134995063e-10,
+        "mae": 1.5053328735784931e-05,
+        "bias": 3.273209949913146e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "C",
+        "etf": "GLD",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.891652154783944,
+        "mse": 3.3090395196365463e-09,
+        "mae": 3.8049702323265484e-05,
+        "bias": 2.7274118654408747e-05
+      },
+      {
+        "phase": "development",
+        "candidate": "C",
+        "etf": "VNQ",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.415902493110039,
+        "mse": 4.1047440396246195e-09,
+        "mae": 4.522279674805591e-05,
+        "bias": 2.137503731995972e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "D",
+        "etf": "SPY",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -7.786254865544262,
+        "mse": 1.0053235238525197e-08,
+        "mae": 7.599894436795314e-05,
+        "bias": 3.4552990022995953e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "D",
+        "etf": "TLT",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -9.042529874365409,
+        "mse": 4.281039430775262e-10,
+        "mae": 1.508109880699619e-05,
+        "bias": 4.535990353010617e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "D",
+        "etf": "GLD",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.885182599531968,
+        "mse": 4.638926068846566e-09,
+        "mae": 4.589449488559387e-05,
+        "bias": 3.655323291071126e-05
+      },
+      {
+        "phase": "development",
+        "candidate": "D",
+        "etf": "VNQ",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.411871380432698,
+        "mse": 4.030833825540116e-09,
+        "mae": 4.663889333603174e-05,
+        "bias": 2.8542386579018327e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "E",
+        "etf": "SPY",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.025509950951966,
+        "mse": 8.88425226085878e-09,
+        "mae": 7.30789752291919e-05,
+        "bias": 1.8929937728940282e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "E",
+        "etf": "TLT",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -9.04918414675762,
+        "mse": 3.808314112295565e-10,
+        "mae": 1.5009240049278977e-05,
+        "bias": 3.544329499783637e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "E",
+        "etf": "GLD",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.901955400636341,
+        "mse": 3.672839145198533e-09,
+        "mae": 3.724982487836243e-05,
+        "bias": 2.6742439510900472e-05
+      },
+      {
+        "phase": "development",
+        "candidate": "E",
+        "etf": "VNQ",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.41301902042315,
+        "mse": 4.176944639379074e-09,
+        "mae": 4.547190057732056e-05,
+        "bias": 2.367708170165769e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "F",
+        "etf": "SPY",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -7.7275189339340855,
+        "mse": 1.1036199024231986e-08,
+        "mae": 7.907178267710221e-05,
+        "bias": 7.696180716027695e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "F",
+        "etf": "TLT",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -9.035355332476241,
+        "mse": 4.6523770215240127e-10,
+        "mae": 1.54568355802981e-05,
+        "bias": 4.293777441563726e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "F",
+        "etf": "GLD",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.918853906437606,
+        "mse": 2.869171017880548e-09,
+        "mae": 3.6378433664034034e-05,
+        "bias": 2.687727825589845e-05
+      },
+      {
+        "phase": "development",
+        "candidate": "F",
+        "etf": "VNQ",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.424965330261385,
+        "mse": 3.936767222326713e-09,
+        "mae": 4.632568654603142e-05,
+        "bias": 5.30673000589028e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "G",
+        "etf": "SPY",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -7.936319912556153,
+        "mse": 9.212184656087351e-09,
+        "mae": 7.312686054530552e-05,
+        "bias": 9.858333803204691e-08
+      },
+      {
+        "phase": "development",
+        "candidate": "G",
+        "etf": "TLT",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -9.041763151233155,
+        "mse": 4.189696006120941e-10,
+        "mae": 1.536918605203982e-05,
+        "bias": 2.3110576178456553e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "G",
+        "etf": "GLD",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.854116160338647,
+        "mse": 3.986754931518606e-09,
+        "mae": 4.2168430260315495e-05,
+        "bias": 2.94531979709652e-05
+      },
+      {
+        "phase": "development",
+        "candidate": "G",
+        "etf": "VNQ",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.393065374415507,
+        "mse": 4.48308292894391e-09,
+        "mae": 4.678545211422503e-05,
+        "bias": 1.6188910442095532e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "H",
+        "etf": "SPY",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -7.852809075867241,
+        "mse": 9.74518587316657e-09,
+        "mae": 7.71714982116894e-05,
+        "bias": -3.7792177262913653e-07
+      },
+      {
+        "phase": "development",
+        "candidate": "H",
+        "etf": "TLT",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -9.026114306780459,
+        "mse": 5.199825774278284e-10,
+        "mae": 1.603176878220352e-05,
+        "bias": 3.1350774274096114e-06
+      },
+      {
+        "phase": "development",
+        "candidate": "H",
+        "etf": "GLD",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.865907992668728,
+        "mse": 3.34584536265362e-09,
+        "mae": 4.04791370247751e-05,
+        "bias": 2.8207418178497445e-05
+      },
+      {
+        "phase": "development",
+        "candidate": "H",
+        "etf": "VNQ",
+        "blocks": 24,
+        "failed_forecasts": 0,
+        "eligible": true,
+        "qlike": -8.403021351733589,
+        "mse": 4.2343073277646345e-09,
+        "mae": 5.0227035305762076e-05,
+        "bias": 7.1929381129643804e-06
+      }
+    ],
+    "development_completion_sha256": "b2562b0c6a8bdc8f5d6f90840f05233bd433b69b7c5b45a329143ae08bb0b3f8",
+    "rule": "one shared configuration: mean of four ETF-specific development QLIKE averages, lower is better",
+    "tie_break": "exact QLIKE tie: fewer trees, smaller max_depth, candidate alphabetical order",
+    "features": [
+      "variance_5",
+      "variance_21",
+      "variance_63",
+      "variance_252",
+      "absolute_return",
+      "squared_return",
+      "ewma_094",
+      "downside_variance_21"
+    ],
+    "schedule": [
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2017-12-29T00:00:00",
+        "target_start_date": "2018-01-02T00:00:00",
+        "horizon_end_date": "2018-01-31T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2018-01-31T00:00:00",
+        "target_start_date": "2018-02-01T00:00:00",
+        "horizon_end_date": "2018-03-02T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2018-03-02T00:00:00",
+        "target_start_date": "2018-03-05T00:00:00",
+        "horizon_end_date": "2018-04-03T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2018-04-03T00:00:00",
+        "target_start_date": "2018-04-04T00:00:00",
+        "horizon_end_date": "2018-05-02T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2018-05-02T00:00:00",
+        "target_start_date": "2018-05-03T00:00:00",
+        "horizon_end_date": "2018-06-01T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2018-06-01T00:00:00",
+        "target_start_date": "2018-06-04T00:00:00",
+        "horizon_end_date": "2018-07-02T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2018-07-02T00:00:00",
+        "target_start_date": "2018-07-03T00:00:00",
+        "horizon_end_date": "2018-08-01T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2018-08-01T00:00:00",
+        "target_start_date": "2018-08-02T00:00:00",
+        "horizon_end_date": "2018-08-30T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2018-08-30T00:00:00",
+        "target_start_date": "2018-08-31T00:00:00",
+        "horizon_end_date": "2018-10-01T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2018-10-01T00:00:00",
+        "target_start_date": "2018-10-02T00:00:00",
+        "horizon_end_date": "2018-10-30T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2018-10-30T00:00:00",
+        "target_start_date": "2018-10-31T00:00:00",
+        "horizon_end_date": "2018-11-29T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2018-11-29T00:00:00",
+        "target_start_date": "2018-11-30T00:00:00",
+        "horizon_end_date": "2019-01-02T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2019-01-02T00:00:00",
+        "target_start_date": "2019-01-03T00:00:00",
+        "horizon_end_date": "2019-02-01T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2019-02-01T00:00:00",
+        "target_start_date": "2019-02-04T00:00:00",
+        "horizon_end_date": "2019-03-05T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2019-03-05T00:00:00",
+        "target_start_date": "2019-03-06T00:00:00",
+        "horizon_end_date": "2019-04-03T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2019-04-03T00:00:00",
+        "target_start_date": "2019-04-04T00:00:00",
+        "horizon_end_date": "2019-05-03T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2019-05-03T00:00:00",
+        "target_start_date": "2019-05-06T00:00:00",
+        "horizon_end_date": "2019-06-04T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2019-06-04T00:00:00",
+        "target_start_date": "2019-06-05T00:00:00",
+        "horizon_end_date": "2019-07-03T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2019-07-03T00:00:00",
+        "target_start_date": "2019-07-05T00:00:00",
+        "horizon_end_date": "2019-08-02T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2019-08-02T00:00:00",
+        "target_start_date": "2019-08-05T00:00:00",
+        "horizon_end_date": "2019-09-03T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2019-09-03T00:00:00",
+        "target_start_date": "2019-09-04T00:00:00",
+        "horizon_end_date": "2019-10-02T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2019-10-02T00:00:00",
+        "target_start_date": "2019-10-03T00:00:00",
+        "horizon_end_date": "2019-10-31T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2019-10-31T00:00:00",
+        "target_start_date": "2019-11-01T00:00:00",
+        "horizon_end_date": "2019-12-02T00:00:00"
+      },
+      {
+        "phase": "development",
+        "period": "validation",
+        "forecast_date": "2019-12-02T00:00:00",
+        "target_start_date": "2019-12-03T00:00:00",
+        "horizon_end_date": "2020-01-02T00:00:00"
+      },
+      {
+        "phase": "confirmation",
+        "period": "validation",
+        "forecast_date": "2020-01-02T00:00:00",
+        "target_start_date": "2020-01-03T00:00:00",
+        "horizon_end_date": "2020-02-03T00:00:00"
+      },
+      {
+        "phase": "confirmation",
+        "period": "validation",
+        "forecast_date": "2020-02-03T00:00:00",
+        "target_start_date": "2020-02-04T00:00:00",
+        "horizon_end_date": "2020-03-04T00:00:00"
+      },
+      {
+        "phase": "confirmation",
+        "period": "validation",
+        "forecast_date": "2020-03-04T00:00:00",
+        "target_start_date": "2020-03-05T00:00:00",
+        "horizon_end_date": "2020-04-02T00:00:00"
+      },
+      {
+        "phase": "confirmation",
+        "period": "validation",
+        "forecast_date": "2020-04-02T00:00:00",
+        "target_start_date": "2020-04-03T00:00:00",
+        "horizon_end_date": "2020-05-04T00:00:00"
+      },
+      {
+        "phase": "confirmation",
+        "period": "validation",
+        "forecast_date": "2020-05-04T00:00:00",
+        "target_start_date": "2020-05-05T00:00:00",
+        "horizon_end_date": "2020-06-03T00:00:00"
+      },
+      {
+        "phase": "confirmation",
+        "period": "validation",
+        "forecast_date": "2020-06-03T00:00:00",
+        "target_start_date": "2020-06-04T00:00:00",
+        "horizon_end_date": "2020-07-02T00:00:00"
+      },
+      {
+        "phase": "confirmation",
+        "period": "validation",
+        "forecast_date": "2020-07-02T00:00:00",
+        "target_start_date": "2020-07-06T00:00:00",
+        "horizon_end_date": "2020-08-03T00:00:00"
+      },
+      {
+        "phase": "confirmation",
+        "period": "validation",
+        "forecast_date": "2020-08-03T00:00:00",
+        "target_start_date": "2020-08-04T00:00:00",
+        "horizon_end_date": "2020-09-01T00:00:00"
+      },
+      {
+        "phase": "confirmation",
+        "period": "validation",
+        "forecast_date": "2020-09-01T00:00:00",
+        "target_start_date": "2020-09-02T00:00:00",
+        "horizon_end_date": "2020-10-01T00:00:00"
+      },
+      {
+        "phase": "confirmation",
+        "period": "validation",
+        "forecast_date": "2020-10-01T00:00:00",
+        "target_start_date": "2020-10-02T00:00:00",
+        "horizon_end_date": "2020-10-30T00:00:00"
+      },
+      {
+        "phase": "confirmation",
+        "period": "validation",
+        "forecast_date": "2020-10-30T00:00:00",
+        "target_start_date": "2020-11-02T00:00:00",
+        "horizon_end_date": "2020-12-01T00:00:00"
+      },
+      {
+        "phase": "confirmation",
+        "period": "validation",
+        "forecast_date": "2020-12-01T00:00:00",
+        "target_start_date": "2020-12-02T00:00:00",
+        "horizon_end_date": "2020-12-31T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2020-12-31T00:00:00",
+        "target_start_date": "2021-01-04T00:00:00",
+        "horizon_end_date": "2021-02-02T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2021-02-02T00:00:00",
+        "target_start_date": "2021-02-03T00:00:00",
+        "horizon_end_date": "2021-03-04T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2021-03-04T00:00:00",
+        "target_start_date": "2021-03-05T00:00:00",
+        "horizon_end_date": "2021-04-05T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2021-04-05T00:00:00",
+        "target_start_date": "2021-04-06T00:00:00",
+        "horizon_end_date": "2021-05-04T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2021-05-04T00:00:00",
+        "target_start_date": "2021-05-05T00:00:00",
+        "horizon_end_date": "2021-06-03T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2021-06-03T00:00:00",
+        "target_start_date": "2021-06-04T00:00:00",
+        "horizon_end_date": "2021-07-02T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2021-07-02T00:00:00",
+        "target_start_date": "2021-07-06T00:00:00",
+        "horizon_end_date": "2021-08-03T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2021-08-03T00:00:00",
+        "target_start_date": "2021-08-04T00:00:00",
+        "horizon_end_date": "2021-09-01T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2021-09-01T00:00:00",
+        "target_start_date": "2021-09-02T00:00:00",
+        "horizon_end_date": "2021-10-01T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2021-10-01T00:00:00",
+        "target_start_date": "2021-10-04T00:00:00",
+        "horizon_end_date": "2021-11-01T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2021-11-01T00:00:00",
+        "target_start_date": "2021-11-02T00:00:00",
+        "horizon_end_date": "2021-12-01T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2021-12-01T00:00:00",
+        "target_start_date": "2021-12-02T00:00:00",
+        "horizon_end_date": "2021-12-31T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2021-12-31T00:00:00",
+        "target_start_date": "2022-01-03T00:00:00",
+        "horizon_end_date": "2022-02-01T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2022-02-01T00:00:00",
+        "target_start_date": "2022-02-02T00:00:00",
+        "horizon_end_date": "2022-03-03T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2022-03-03T00:00:00",
+        "target_start_date": "2022-03-04T00:00:00",
+        "horizon_end_date": "2022-04-01T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2022-04-01T00:00:00",
+        "target_start_date": "2022-04-04T00:00:00",
+        "horizon_end_date": "2022-05-03T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2022-05-03T00:00:00",
+        "target_start_date": "2022-05-04T00:00:00",
+        "horizon_end_date": "2022-06-02T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2022-06-02T00:00:00",
+        "target_start_date": "2022-06-03T00:00:00",
+        "horizon_end_date": "2022-07-05T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2022-07-05T00:00:00",
+        "target_start_date": "2022-07-06T00:00:00",
+        "horizon_end_date": "2022-08-03T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2022-08-03T00:00:00",
+        "target_start_date": "2022-08-04T00:00:00",
+        "horizon_end_date": "2022-09-01T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2022-09-01T00:00:00",
+        "target_start_date": "2022-09-02T00:00:00",
+        "horizon_end_date": "2022-10-03T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2022-10-03T00:00:00",
+        "target_start_date": "2022-10-04T00:00:00",
+        "horizon_end_date": "2022-11-01T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2022-11-01T00:00:00",
+        "target_start_date": "2022-11-02T00:00:00",
+        "horizon_end_date": "2022-12-01T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2022-12-01T00:00:00",
+        "target_start_date": "2022-12-02T00:00:00",
+        "horizon_end_date": "2023-01-03T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2023-01-03T00:00:00",
+        "target_start_date": "2023-01-04T00:00:00",
+        "horizon_end_date": "2023-02-02T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2023-02-02T00:00:00",
+        "target_start_date": "2023-02-03T00:00:00",
+        "horizon_end_date": "2023-03-06T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2023-03-06T00:00:00",
+        "target_start_date": "2023-03-07T00:00:00",
+        "horizon_end_date": "2023-04-04T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2023-04-04T00:00:00",
+        "target_start_date": "2023-04-05T00:00:00",
+        "horizon_end_date": "2023-05-04T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2023-05-04T00:00:00",
+        "target_start_date": "2023-05-05T00:00:00",
+        "horizon_end_date": "2023-06-05T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2023-06-05T00:00:00",
+        "target_start_date": "2023-06-06T00:00:00",
+        "horizon_end_date": "2023-07-06T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2023-07-06T00:00:00",
+        "target_start_date": "2023-07-07T00:00:00",
+        "horizon_end_date": "2023-08-04T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2023-08-04T00:00:00",
+        "target_start_date": "2023-08-07T00:00:00",
+        "horizon_end_date": "2023-09-05T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2023-09-05T00:00:00",
+        "target_start_date": "2023-09-06T00:00:00",
+        "horizon_end_date": "2023-10-04T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2023-10-04T00:00:00",
+        "target_start_date": "2023-10-05T00:00:00",
+        "horizon_end_date": "2023-11-02T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2023-11-02T00:00:00",
+        "target_start_date": "2023-11-03T00:00:00",
+        "horizon_end_date": "2023-12-04T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2023-12-04T00:00:00",
+        "target_start_date": "2023-12-05T00:00:00",
+        "horizon_end_date": "2024-01-04T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2024-01-04T00:00:00",
+        "target_start_date": "2024-01-05T00:00:00",
+        "horizon_end_date": "2024-02-05T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2024-02-05T00:00:00",
+        "target_start_date": "2024-02-06T00:00:00",
+        "horizon_end_date": "2024-03-06T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2024-03-06T00:00:00",
+        "target_start_date": "2024-03-07T00:00:00",
+        "horizon_end_date": "2024-04-05T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2024-04-05T00:00:00",
+        "target_start_date": "2024-04-08T00:00:00",
+        "horizon_end_date": "2024-05-06T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2024-05-06T00:00:00",
+        "target_start_date": "2024-05-07T00:00:00",
+        "horizon_end_date": "2024-06-05T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2024-06-05T00:00:00",
+        "target_start_date": "2024-06-06T00:00:00",
+        "horizon_end_date": "2024-07-08T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2024-07-08T00:00:00",
+        "target_start_date": "2024-07-09T00:00:00",
+        "horizon_end_date": "2024-08-06T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2024-08-06T00:00:00",
+        "target_start_date": "2024-08-07T00:00:00",
+        "horizon_end_date": "2024-09-05T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2024-09-05T00:00:00",
+        "target_start_date": "2024-09-06T00:00:00",
+        "horizon_end_date": "2024-10-04T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2024-10-04T00:00:00",
+        "target_start_date": "2024-10-07T00:00:00",
+        "horizon_end_date": "2024-11-04T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2024-11-04T00:00:00",
+        "target_start_date": "2024-11-05T00:00:00",
+        "horizon_end_date": "2024-12-04T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2024-12-04T00:00:00",
+        "target_start_date": "2024-12-05T00:00:00",
+        "horizon_end_date": "2025-01-06T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2025-01-06T00:00:00",
+        "target_start_date": "2025-01-07T00:00:00",
+        "horizon_end_date": "2025-02-06T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2025-02-06T00:00:00",
+        "target_start_date": "2025-02-07T00:00:00",
+        "horizon_end_date": "2025-03-10T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2025-03-10T00:00:00",
+        "target_start_date": "2025-03-11T00:00:00",
+        "horizon_end_date": "2025-04-08T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2025-04-08T00:00:00",
+        "target_start_date": "2025-04-09T00:00:00",
+        "horizon_end_date": "2025-05-08T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2025-05-08T00:00:00",
+        "target_start_date": "2025-05-09T00:00:00",
+        "horizon_end_date": "2025-06-09T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2025-06-09T00:00:00",
+        "target_start_date": "2025-06-10T00:00:00",
+        "horizon_end_date": "2025-07-10T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2025-07-10T00:00:00",
+        "target_start_date": "2025-07-11T00:00:00",
+        "horizon_end_date": "2025-08-08T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2025-08-08T00:00:00",
+        "target_start_date": "2025-08-11T00:00:00",
+        "horizon_end_date": "2025-09-09T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2025-09-09T00:00:00",
+        "target_start_date": "2025-09-10T00:00:00",
+        "horizon_end_date": "2025-10-08T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2025-10-08T00:00:00",
+        "target_start_date": "2025-10-09T00:00:00",
+        "horizon_end_date": "2025-11-06T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2025-11-06T00:00:00",
+        "target_start_date": "2025-11-07T00:00:00",
+        "horizon_end_date": "2025-12-08T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2025-12-08T00:00:00",
+        "target_start_date": "2025-12-09T00:00:00",
+        "horizon_end_date": "2026-01-08T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2026-01-08T00:00:00",
+        "target_start_date": "2026-01-09T00:00:00",
+        "horizon_end_date": "2026-02-09T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2026-02-09T00:00:00",
+        "target_start_date": "2026-02-10T00:00:00",
+        "horizon_end_date": "2026-03-11T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2026-03-11T00:00:00",
+        "target_start_date": "2026-03-12T00:00:00",
+        "horizon_end_date": "2026-04-10T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2026-04-10T00:00:00",
+        "target_start_date": "2026-04-13T00:00:00",
+        "horizon_end_date": "2026-05-11T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2026-05-11T00:00:00",
+        "target_start_date": "2026-05-12T00:00:00",
+        "horizon_end_date": "2026-06-10T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2026-06-10T00:00:00",
+        "target_start_date": "2026-06-11T00:00:00",
+        "horizon_end_date": "2026-07-13T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2026-07-13T00:00:00",
+        "target_start_date": "2026-07-14T00:00:00",
+        "horizon_end_date": "2026-08-11T00:00:00"
+      },
+      {
+        "phase": "test",
+        "period": "test",
+        "forecast_date": "2026-08-11T00:00:00",
+        "target_start_date": "2026-08-12T00:00:00",
+        "horizon_end_date": "2026-09-10T00:00:00"
+      }
+    ]
+  }
+}

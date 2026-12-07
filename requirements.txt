@@ -1,0 +1,11 @@
+numpy>=2.0,<3
+pandas>=2.2,<3
+scipy>=1.14,<2
+yfinance>=0.2.54,<2
+matplotlib>=3.9,<4
+seaborn>=0.13,<0.14
+pytest>=8,<10
+exchange_calendars>=4.11,<5
+arch>=7.2,<9
+xgboost>=2.1,<4
+scikit-learn>=1.5,<2

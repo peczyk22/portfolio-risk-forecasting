@@ -1,0 +1,107 @@
+{
+  "frozen_at_utc": "2026-10-30T15:04:17.744261+00:00",
+  "specification": {
+    "protocol": {
+      "assets": [
+        "SPY",
+        "TLT",
+        "GLD",
+        "VNQ"
+      ],
+      "models": [
+        "Historical252",
+        "EWMA094",
+        "GARCH11",
+        "XGBoost-SquaredError-v2"
+      ],
+      "correlation_window": 252,
+      "correlation_estimator": "trailing sample Pearson correlation, including origin return",
+      "identity_shrinkage": 0.1,
+      "horizon_sessions": 21,
+      "forecast_units": "average daily decimal variance over next 21 sessions",
+      "correlation_horizon_assumption": "constant correlation over forecast horizon",
+      "objective": "global minimum of w.T @ daily_covariance @ w, no return forecast",
+      "lower_weight": 0.0,
+      "upper_weight": 0.4,
+      "weight_sum": 1.0,
+      "schedule": "unchanged M2/M3 disjoint 21-session validation/test block origins, after close",
+      "strategies": [
+        "EqualWeight",
+        "InverseHistoricalVolatility",
+        "Historical252MinVariance",
+        "EWMAMinVariance",
+        "GARCHMinVariance",
+        "XGBoostMinVariance"
+      ],
+      "strategy_models": {
+        "Historical252MinVariance": "Historical252",
+        "EWMAMinVariance": "EWMA094",
+        "GARCHMinVariance": "GARCH11",
+        "XGBoostMinVariance": "XGBoost-SquaredError-v2"
+      },
+      "inverse_volatility": "sample std ddof=1; w_i=min(.40,k/sd_i), sum=1 via water filling",
+      "risk_comparison": "all six targets cross-evaluated under each covariance model",
+      "solver": {
+        "method": "SLSQP",
+        "options": {
+          "ftol": 1e-14,
+          "maxiter": 1000,
+          "disp": false
+        },
+        "initial_weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "analytic_gradient": true,
+        "objective_scaling": "divide by largest diagonal variance",
+        "feasibility_tolerance": 1e-09,
+        "global_gap_tolerance": 1e-07
+      },
+      "matrix_relative_psd_tolerance": 1e-10,
+      "allocation_changes": "L1 and half-L1 of successive targets, without holding drift or execution",
+      "scope": "target allocations and predicted risk only; no realised strategy performance",
+      "prior_inspection": "Forecast test scores inspected before portfolio protocol; no performance tuning"
+    },
+    "input_provenance": {
+      "raw_prices_sha256": "285973a76b7f8e5a239ec14d8488b1f474a6e5182ee9d2552a0f697da095a7b6",
+      "returns_sha256": "9cd6605afdb64197a349fa70a036869f94f215d4e4095209e8a8af1e90e80ed2",
+      "forecast_panel_sha256": "f9c39c7276b6eaa348fb93c4c933f257fa15ebd4269a3db9f7755c477d333a91",
+      "quality": {
+        "calendar": "XNYS",
+        "calendar_version": "4.13.2",
+        "expected_sessions": 4211,
+        "missing_sessions": [],
+        "unexpected_sessions": [],
+        "rows": 4211,
+        "first_date": "2010-01-04",
+        "last_date": "2026-09-30",
+        "missing_counts": {
+          "SPY": 0,
+          "IWM": 0,
+          "EFA": 0,
+          "EEM": 0,
+          "IEF": 0,
+          "TLT": 0,
+          "LQD": 0,
+          "HYG": 0,
+          "GLD": 0,
+          "VNQ": 0
+        },
+        "suspicious_returns": [],
+        "gaps_over_7_calendar_days": []
+      },
+      "canonical_bundles": {
+        "milestone1": "reports/runs/milestone1/e34a4dfe1fae47b4a4b1d46a94cb28b1",
+        "milestone2": "reports/runs/milestone2/57c9d47797b643ba8d6ff11c2a55ae0e",
+        "milestone3_v2": "reports/runs/milestone3_v2/05dd1825558440f187f0d35c6fa76138"
+      },
+      "completion_sha256": {
+        "milestone1": "399acffe2c6cce4d713e7a0eda49014a3e1e634130d1b3de004ea983bb86bf3d",
+        "milestone2": "49c819029e366c4507804f6ce230ae86cbba7d7bff3779df29589ef676a68916",
+        "milestone3_v2": "b5aa9a63d60e6799af2f4f39440774d71541a4f9b3f64c901e01a5ad1011e532"
+      }
+    }
+  }
+}

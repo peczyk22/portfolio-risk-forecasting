@@ -1,0 +1,16 @@
+scenario,scenario_name,etf,shock_return,scenario_type,horizon_sessions,transactions,exposure
+S1,Equity-led crash,SPY,-0.2,hypothetical deterministic,1,0,actual M5 primary-10bp post-close holdings before any next-session trades
+S1,Equity-led crash,TLT,0.05,hypothetical deterministic,1,0,actual M5 primary-10bp post-close holdings before any next-session trades
+S1,Equity-led crash,GLD,0.03,hypothetical deterministic,1,0,actual M5 primary-10bp post-close holdings before any next-session trades
+S1,Equity-led crash,VNQ,-0.25,hypothetical deterministic,1,0,actual M5 primary-10bp post-close holdings before any next-session trades
+S1,Equity-led crash,CASH,0.0,hypothetical deterministic,1,0,actual M5 primary-10bp post-close holdings before any next-session trades
+S2,Inflation and rates selloff,SPY,-0.15,hypothetical deterministic,1,0,actual M5 primary-10bp post-close holdings before any next-session trades
+S2,Inflation and rates selloff,TLT,-0.2,hypothetical deterministic,1,0,actual M5 primary-10bp post-close holdings before any next-session trades
+S2,Inflation and rates selloff,GLD,-0.05,hypothetical deterministic,1,0,actual M5 primary-10bp post-close holdings before any next-session trades
+S2,Inflation and rates selloff,VNQ,-0.22,hypothetical deterministic,1,0,actual M5 primary-10bp post-close holdings before any next-session trades
+S2,Inflation and rates selloff,CASH,0.0,hypothetical deterministic,1,0,actual M5 primary-10bp post-close holdings before any next-session trades
+S3,Broad liquidity selloff,SPY,-0.25,hypothetical deterministic,1,0,actual M5 primary-10bp post-close holdings before any next-session trades
+S3,Broad liquidity selloff,TLT,-0.12,hypothetical deterministic,1,0,actual M5 primary-10bp post-close holdings before any next-session trades
+S3,Broad liquidity selloff,GLD,-0.1,hypothetical deterministic,1,0,actual M5 primary-10bp post-close holdings before any next-session trades
+S3,Broad liquidity selloff,VNQ,-0.3,hypothetical deterministic,1,0,actual M5 primary-10bp post-close holdings before any next-session trades
+S3,Broad liquidity selloff,CASH,0.0,hypothetical deterministic,1,0,actual M5 primary-10bp post-close holdings before any next-session trades
